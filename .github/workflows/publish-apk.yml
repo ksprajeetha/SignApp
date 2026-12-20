@@ -31,7 +31,7 @@ jobs:
           CHECKSUM_PATH="apk-distribution/app-debug.apk.sha256"
 
           if [ ! -f "$APK_PATH" ]; then
-            echo "::error::Missing prebuilt APK at $APK_PATH"
+            echo "::error::Missing prebuilt APK at $APK_PATH. Google AI Studio's GitHub Sync skips binary files (.apk). Download the APK from AI Studio and either push it via git or upload it directly under GitHub Releases as app-debug.apk."
             exit 1
           fi
 
