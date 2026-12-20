@@ -86,6 +86,8 @@ jobs:
 
           gh release create "$RELEASE_TAG" \
             "apk-distribution/app-debug.apk" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
             --title "$RELEASE_TITLE" \
             --notes "$NOTES" \
             --latest
