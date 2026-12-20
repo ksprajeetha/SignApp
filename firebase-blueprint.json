@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile and aggregate ISL practice statistics owned by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Friendly learner name (1-80 chars)."
+        },
+        "roleLabel": {
+          "type": "string",
+          "enum": ["Parent", "Classmate", "Teacher", "Learner"],
+          "description": "How the learner supports a deaf child."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive active practice days."
+        },
+        "totalSessions": {
+          "type": "integer",
+          "description": "Cumulative camera practice sessions logged."
+        },
+        "lastPracticeDay": {
+          "type": "string",
+          "description": "Optional YYYY-MM-DD local date key of last practice."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "roleLabel", "streakDays", "totalSessions", "createdAt", "updatedAt"]
+    },
+    "SignProgress": {
+      "title": "SignProgress",
+      "description": "Per-sign mastery, bookmark state, and best camera feedback score.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "signId": {
+          "type": "string",
+          "description": "Identifier of the Indian Sign Language vocabulary item."
+        },
+        "packId": {
+          "type": "string",
+          "description": "Vocabulary pack identifier (school, family, food, greetings)."
+        },
+        "mastered": {
+          "type": "boolean",
+          "description": "Whether the learner has marked or earned mastery on this sign."
+        },
+        "bookmarked": {
+          "type": "boolean",
+          "description": "Whether the sign is saved for quick revision."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest camera feedback score achieved (0-100)."
+        },
+        "practiceCount": {
+          "type": "integer",
+          "description": "Total camera practice attempts on this sign."
+        },
+        "lastFeedback": {
+          "type": "string",
+          "description": "Optional latest short coaching summary (max 300 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "signId", "packId", "mastered", "bookmarked", "bestScore", "practiceCount", "createdAt", "updatedAt"]
+    },
+    "PracticeLog": {
+      "title": "PracticeLog",
+      "description": "Individual camera feedback evaluation session saved to the learner's practice journal.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "signId": {
+          "type": "string",
+          "description": "Identifier of the practiced ISL sign."
+        },
+        "signTitle": {
+          "type": "string",
+          "description": "Display title of the practiced ISL sign."
+        },
+        "packId": {
+          "type": "string",
+          "description": "Vocabulary pack identifier."
+        },
+        "accuracyScore": {
+          "type": "integer",
+          "description": "Feedback score between 0 and 100."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["GREAT", "ALMOST", "TRY_AGAIN"],
+          "description": "Evaluation badge status."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short encouraging summary from camera analysis."
+        },
+        "tip": {
+          "type": "string",
+          "description": "Optional primary improvement cue."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "signId", "signTitle", "packId", "accuracyScore", "status", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user SignClass profile and practice streak summary."
+    },
+    "/users/{userId}/sign_progress/{signId}": {
+      "schema": { "$ref": "SignProgress" },
+      "description": "Per-user mastery and bookmark status for each ISL sign."
+    },
+    "/users/{userId}/practice_logs/{logId}": {
+      "schema": { "$ref": "PracticeLog" },
+      "description": "Per-user history of camera practice feedback sessions."
+    }
+  }
+}

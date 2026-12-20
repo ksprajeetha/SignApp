@@ -1,0 +1,6 @@
+{
+  "name": "SignClass",
+  "description": "Fully offline Indian Sign Language learning app for hearing parents and classmates of deaf children, featuring guided animated lessons, on-device camera mirror practice, themed vocabulary packs, and local Room progress tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
